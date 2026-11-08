@@ -1,269 +1,139 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Redirecting...</title>
-  <style>
-    :root {
-      --primary: #8b5cf6;
-      --secondary: #ec4899;
-      --accent: #06b6d4;
-      --bg: #030712;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: #f3f4f6;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      overflow: hidden;
-      position: relative;
-    }
-
-    /* Dynamic Background Lights */
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(120px);
-      opacity: 0.35;
-      animation: float 10s ease-in-out infinite alternate;
-    }
-    .orb-1 {
-      width: 350px;
-      height: 350px;
-      background: var(--primary);
-      top: -10%;
-      left: 20%;
-    }
-    .orb-2 {
-      width: 400px;
-      height: 400px;
-      background: var(--secondary);
-      bottom: -10%;
-      right: 20%;
-      animation-delay: -5s;
-    }
-
-    /* Glass Card Container */
-    .container {
-      position: relative;
-      z-index: 10;
-      width: 90%;
-      max-width: 440px;
-      background: rgba(17, 24, 39, 0.45);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 28px;
-      padding: 3rem 2rem;
-      text-align: center;
-      box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.5),
-                  0 18px 36px -18px rgba(0, 0, 0, 0.7),
-                  inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
-    }
-
-    /* Status Badge */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 6px 16px;
-      border-radius: 100px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #d1d5db;
-      margin-bottom: 1.5rem;
-    }
-
-    .badge-dot {
-      width: 6px;
-      height: 6px;
-      background: var(--accent);
-      border-radius: 50%;
-      box-shadow: 0 0 10px var(--accent);
-      animation: pulse 2s infinite;
-    }
-
-    h1 {
-      font-size: 1.75rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      margin-bottom: 0.5rem;
-      background: linear-gradient(135deg, #ffffff 0%, #9ca3af 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    p {
-      font-size: 0.925rem;
-      color: #9ca3af;
-      line-height: 1.6;
-      margin-bottom: 2rem;
-    }
-
-    /* Glowing Circular Countdown */
-    .timer-wrapper {
-      position: relative;
-      width: 150px;
-      height: 150px;
-      margin: 0 auto 2rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .timer-wrapper svg {
-      width: 100%;
-      height: 100%;
-      transform: rotate(-90deg);
-    }
-
-    .timer-bg {
-      fill: none;
-      stroke: rgba(255, 255, 255, 0.06);
-      stroke-width: 6;
-    }
-
-    .timer-progress {
-      fill: none;
-      stroke: url(#glow-gradient);
-      stroke-width: 6;
-      stroke-linecap: round;
-      stroke-dasharray: 408;
-      stroke-dashoffset: 0;
-      animation: drain 5s linear forwards;
-    }
-
-    #count {
-      position: absolute;
-      font-size: 3.25rem;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      background: linear-gradient(135deg, #ffffff 30%, var(--primary));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    /* Glowing Interactive Button */
-    .btn {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      padding: 1rem 1.5rem;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: #ffffff;
-      background: linear-gradient(135deg, var(--primary) 0%, #6d28d9 100%);
-      border: none;
-      border-radius: 14px;
-      text-decoration: none;
-      cursor: pointer;
-      overflow: hidden;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow: 0 10px 25px -5px rgba(139, 92, 246, 0.4);
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 15px 30px -5px rgba(139, 92, 246, 0.6);
-      background: linear-gradient(135deg, #9333ea 0%, #7c3aed 100%);
-    }
-
-    .btn:active {
-      transform: translateY(0);
-    }
-
-    /* Keyframes */
-    @keyframes drain {
-      to { stroke-dashoffset: 408; }
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.8); }
-    }
-
-    @keyframes float {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(30px, -30px) scale(1.1); }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b14">
+  <meta name="description" content="AndroiDevs — crafting thoughtful Android apps and useful digital experiences.">
+  <title>AndroiDevs — Apps built with purpose</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="AndroiDevs home">
+      <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+      <span>Androi<span>Devs</span></span>
+    </a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="#apps">Apps</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <a class="nav-cta" href="https://github.com/RifatAhmedSajeeb" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+    </nav>
+  </header>
 
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> INDEPENDENT APP DEVELOPER</div>
+        <h1>Small ideas.<br><span class="gradient-text">Meaningful apps.</span></h1>
+        <p class="hero-description">We build Android experiences designed to be useful, intuitive, and enjoyable. Every detail has a purpose — from the first tap to the everyday moments that follow.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#apps">Explore our apps <span>↗</span></a>
+          <a class="button button-quiet" href="https://github.com/RifatAhmedSajeeb" target="_blank" rel="noreferrer">Meet the developer <span>↗</span></a>
+        </div>
+        <div class="hero-meta"><span class="meta-dot"></span> Building for Android <i></i> Managed by <strong>RifatAhmedSajeeb</strong></div>
+      </div>
+      <div class="hero-art" aria-label="Abstract Android app interface illustration">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="hero-glow"></div>
+        <div class="app-window">
+          <div class="window-top"><span></span><span></span><span></span><b>ANDROID / STUDIO</b></div>
+          <div class="window-content">
+            <div class="mini-label">MADE TO BE USEFUL</div>
+            <div class="orbital-logo"><div class="orbital-ring"></div><div class="orbital-core">A<span>D</span></div></div>
+            <div class="window-title">Ideas into<br><em>experiences.</em></div>
+            <div class="window-lines"><span></span><span></span><span></span></div>
+            <div class="window-footer"><span>CRAFT · BUILD · REFINE</span><span>✳</span></div>
+          </div>
+        </div>
+        <div class="float-chip chip-top"><span class="chip-icon">✦</span><span><b>Thoughtful design</b><small>Every detail matters</small></span></div>
+        <div class="float-chip chip-bottom"><span class="android-glyph">⌁</span><span><b>Android focused</b><small>Built for everyday use</small></span></div>
+        <div class="hero-index">01 <span>/</span> 03</div>
+      </div>
+    </section>
 
-  <div class="container">
-    <div class="badge">
-      <span class="badge-dot"></span> Redirecting System
-    </div>
+    <section class="trust-strip section-wrap">
+      <div><strong>02</strong><span>Published apps</span></div><div><strong>Android</strong><span>Our platform</span></div><div><strong>Always</strong><span>Learning & improving</span></div>
+    </section>
 
-    <h1>Connecting You Now</h1>
-    <p>Please wait while we establish a secure connection to your target page.</p>
+    <section class="apps-section section-wrap" id="apps">
+      <div class="section-heading">
+        <div><div class="eyebrow">WHAT WE'RE BUILDING</div><h2>Apps with a <span class="gradient-text">purpose.</span></h2></div>
+        <p>Explore our Android apps, made to bring practical ideas to life.</p>
+      </div>
+      <div class="app-grid">
+        <article class="app-card">
+          <div class="app-visual soldiers-visual">
+            <div class="board board-back"></div><div class="board board-front">
+              <span class="piece p1"></span><span class="piece p2"></span><span class="piece p3"></span><span class="piece p4"></span><span class="piece p5"></span><span class="piece p6"></span><span class="piece p7"></span><span class="piece p8"></span><span class="piece p9"></span>
+            </div><span class="visual-tag">STRATEGY GAME</span>
+          </div>
+          <div class="app-info">
+            <div class="app-title-row"><div class="app-icon soldiers-icon">16</div><div><h3>Sixteen Soldiers</h3><span class="app-category">Board · Strategy</span></div><span class="app-number">01</span></div>
+            <p>A modern take on the traditional Sholo Guti board game. Challenge an AI opponent or enjoy a local match with a friend.</p>
+            <div class="feature-pills"><span>Offline AI</span><span>2-player</span><span>Board themes</span></div>
+            <a class="text-link" href="https://play.google.com/store/apps/details?id=com.androidevs.sixteensoldiers" target="_blank" rel="noreferrer">View on Google Play <span>↗</span></a>
+          </div>
+        </article>
+        <article class="app-card">
+          <div class="app-visual wifi-visual">
+            <div class="wifi-rings"><span></span><span></span><span></span><b>⌁</b></div>
+            <div class="scan-corners"><i></i><i></i><i></i><i></i></div>
+            <span class="visual-tag">UTILITY</span>
+          </div>
+          <div class="app-info">
+            <div class="app-title-row"><div class="app-icon wifi-icon">⌁</div><div><h3>WiFi Scanner</h3><span class="app-category">Tools · Connectivity</span></div><span class="app-number">02</span></div>
+            <p>A handy Wi-Fi QR utility that helps make connecting to wireless networks simpler through QR code scanning.</p>
+            <div class="feature-pills"><span>QR scanning</span><span>Quick access</span><span>Simple utility</span></div>
+            <a class="text-link" href="https://play.google.com/store/apps/details?id=com.androidevs.wifiscanner" target="_blank" rel="noreferrer">View on Google Play <span>↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
 
-    <div class="timer-wrapper">
-      <svg viewBox="0 0 140 140">
-        <defs>
-          <linearGradient id="glow-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ec4899" />
-            <stop offset="50%" stop-color="#8b5cf6" />
-            <stop offset="100%" stop-color="#06b6d4" />
-          </linearGradient>
-        </defs>
-        <circle class="timer-bg" cx="70" cy="70" r="65"></circle>
-        <circle class="timer-progress" cx="70" cy="70" r="65"></circle>
-      </svg>
-      <span id="count">5</span>
-    </div>
+    <section class="about-section section-wrap" id="about">
+      <div class="about-visual">
+        <div class="about-card"><div class="about-symbol">A<span>D</span></div><div class="about-caption">INDEPENDENT<br>DEVELOPMENT</div><div class="about-coordinate">23° 48' N&nbsp; / &nbsp;90° 24' E</div></div>
+      </div>
+      <div class="about-copy">
+        <div class="eyebrow">A LITTLE ABOUT US</div>
+        <h2>Built with curiosity.<br><span class="gradient-text">Driven by usefulness.</span></h2>
+        <p>AndroiDevs is an independent Android app brand focused on creating practical mobile experiences. We believe good apps should feel clear, thoughtful, and genuinely helpful.</p>
+        <p>AndroiDevs is managed by <strong>Rifat Ahmed Sajeeb</strong>, who brings ideas from concept to release and keeps improving them with every update.</p>
+        <a class="button button-outline" href="https://github.com/RifatAhmedSajeeb" target="_blank" rel="noreferrer">Follow on GitHub <span>↗</span></a>
+      </div>
+    </section>
 
-    <a id="destination-btn" href="#" class="btn">Proceed Right Now</a>
-  </div>
+    <section class="principles section-wrap">
+      <div class="eyebrow">OUR APPROACH</div>
+      <div class="principle-grid">
+        <div><span class="principle-icon">✳</span><h3>Purpose first</h3><p>Useful features and clear experiences come before unnecessary complexity.</p></div>
+        <div><span class="principle-icon">⌘</span><h3>Craft matters</h3><p>We care about the details that make an app feel natural and reliable.</p></div>
+        <div><span class="principle-icon">↗</span><h3>Keep improving</h3><p>Every release is an opportunity to learn, refine, and do better.</p></div>
+      </div>
+    </section>
 
-  <script>
-    // Set your target URL here
-    const destination = "#";
-    let seconds = 5;
+    <section class="contact-section section-wrap" id="contact">
+      <div class="contact-panel">
+        <div class="contact-orb"></div>
+        <div class="eyebrow">HAVE AN IDEA?</div>
+        <h2>Let's build something<br><span class="gradient-text">worth opening.</span></h2>
+        <p>Follow the work, explore the code, or get in touch through GitHub.</p>
+        <a class="button button-primary" href="https://github.com/RifatAhmedSajeeb" target="_blank" rel="noreferrer">Connect on GitHub <span>↗</span></a>
+        <span class="contact-handle">@RifatAhmedSajeeb</span>
+      </div>
+    </section>
+  </main>
 
-    const countDisplay = document.getElementById('count');
-    const destinationBtn = document.getElementById('destination-btn');
-
-    // Ensure link fallback is set instantly
-    destinationBtn.href = destination;
-
-    const timer = setInterval(() => {
-      seconds--;
-      if (seconds >= 0) {
-        countDisplay.textContent = seconds;
-      }
-
-      if (seconds <= 0) {
-        clearInterval(timer);
-        // Direct location change attempt
-        try {
-          window.location.assign(destination);
-        } catch (e) {
-          window.location.href = destination;
-        }
-      }
-    }, 1000);
-  </script>
-
+  <footer class="site-footer section-wrap">
+    <a class="brand" href="#home"><span class="brand-mark"><span></span><span></span><span></span><span></span></span><span>Androi<span>Devs</span></span></a>
+    <span>© <span id="year"></span> AndroiDevs. Made with intention.</span>
+    <a href="https://github.com/RifatAhmedSajeeb" target="_blank" rel="noreferrer">GitHub ↗</a>
+  </footer>
+  <script src="script.js"></script>
 </body>
 </html>
